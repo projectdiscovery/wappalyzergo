@@ -61571,6 +61571,20 @@
             "website": "https://outplay.ai",
             "icon": "Outplay.svg"
         },
+        "Outpush": {
+            "cats": [
+                36
+            ],
+            "js": {
+                "pushmasterTag": ""
+            },
+            "scriptSrc": [
+                "\\.pushmaster-cdn\\.xyz/"
+            ],
+            "description": "Outpush monetizes web push notifications; publishers load an SDK from cdn.pushmaster-cdn.xyz which beacons to ingest.pushmaster-cdn.xyz.",
+            "website": "https://outpush.io",
+            "icon": "Outpush.png"
+        },
         "Ova": {
             "cats": [
                 51
@@ -61774,6 +61788,24 @@
             "description": "PCRecruiter is an ATS/CRM hybrid SaaS solution for recruiting and sourcing professionals.",
             "website": "https://www.pcrecruiter.net",
             "icon": "PCRecruiter.png"
+        },
+        "PDF Embedder": {
+            "cats": [
+                5,
+                87
+            ],
+            "dom": {
+                "link[href*='/wp-content/plugins/pdf-embedder/']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "/plugins/pdf-embedder/assets/js/pdfemb\\.min\\.js\\?ver=(\\d+\\.\\d+(?:\\.\\d+)*)\\;version:\\1",
+                "/wp-content/plugins/pdf-embedder/"
+            ],
+            "description": "PDF Embedder is a WordPress plugin that embeds PDF files in posts and pages with a responsive viewer.",
+            "website": "https://wordpress.org/plugins/pdf-embedder/",
+            "icon": "PDF Embedder.png"
         },
         "PDF.js": {
             "cats": [
@@ -75877,6 +75909,14 @@
             "website": "https://www.gosameday.com",
             "icon": "Sameday.svg"
         },
+        "Samhub": {
+            "cats": [
+                36
+            ],
+            "description": "Samhub is a Swedish data/advertising platform whose collection runs on dep-x.com and brainnordic.com hosts.",
+            "website": "https://samhub.io",
+            "icon": "Samhub.png"
+        },
         "Samsung Food": {
             "cats": [
                 76
@@ -77895,6 +77935,25 @@
             "description": "SevenRooms is an fully-integrated reservation, seating and restaurant management system.",
             "website": "https://sevenrooms.com",
             "icon": "SevenRooms.svg"
+        },
+        "Sevio": {
+            "cats": [
+                36
+            ],
+            "dom": {
+                "ins.sevioads": {
+                    "exists": ""
+                }
+            },
+            "js": {
+                "sevioads": ""
+            },
+            "scriptSrc": [
+                "cdn\\.adx\\.ws/"
+            ],
+            "description": "Sevio is an ad platform; sites load its loader from cdn.adx.ws, declare sevioads placements and request adx.ws endpoints.",
+            "website": "https://sevio.com",
+            "icon": "Sevio.png"
         },
         "Sezzle": {
             "cats": [
@@ -86180,6 +86239,14 @@
             "website": "https://www.superbuzz.io",
             "icon": "SuperBuzz.svg"
         },
+        "SuperHosting.BG": {
+            "cats": [
+                88
+            ],
+            "description": "SuperHosting.BG is a Bulgarian web hosting provider, part of the team.blue group.",
+            "website": "https://www.superhosting.bg",
+            "icon": "SuperHosting.BG.png"
+        },
         "SuperHote": {
             "cats": [
                 72
@@ -86759,6 +86826,14 @@
             "description": "Swiper is a JavaScript library that creates modern touch sliders with hardware-accelerated transitions.",
             "website": "https://swiperjs.com",
             "icon": "Swiper.svg"
+        },
+        "Swizzonic": {
+            "cats": [
+                88
+            ],
+            "description": "Swizzonic is a Swiss registrar/hosting provider; hosted domains use swizzonic.ch nameservers.",
+            "website": "https://swizzonic.ch",
+            "icon": "Swizzonic.png"
         },
         "Swoogo": {
             "cats": [
@@ -90702,6 +90777,17 @@
             "description": "Tix is a system designed for managing event tickets, allowing users to organize, distribute, and track tickets.",
             "website": "https://www.tix.com",
             "icon": "Tix.svg"
+        },
+        "ToberHost": {
+            "cats": [
+                88
+            ],
+            "headers": {
+                "x-powered-by": "toberhost"
+            },
+            "description": "ToberHost is an Indonesian web hosting and website development provider.",
+            "website": "https://toberhost.com",
+            "icon": "ToberHost.svg"
         },
         "TocToc": {
             "cats": [
@@ -105796,6 +105882,21 @@
             ],
             "website": "https://www.eucookie.eu/",
             "icon": "eucookie.png"
+        },
+        "evoSeller": {
+            "cats": [
+                32,
+                53
+            ],
+            "js": {
+                "evoSeller.version": "^([\\d.]+)$\\;version:\\1"
+            },
+            "scriptSrc": [
+                "//(?:api|app)\\.evoseller\\.com/(?:tracker|popups|loja)\\.js"
+            ],
+            "description": "evoSeller is a CRM for e-commerce and service businesses with WhatsApp messaging, marketing automation, campaigns and AI agents.",
+            "website": "https://evoseller.com",
+            "icon": "evoSeller.svg"
         },
         "ewiz commerce": {
             "cats": [
