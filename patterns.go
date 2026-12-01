@@ -37,6 +37,56 @@ const (
 // this long disables the prefilter so the regexp still runs.
 const literalPrefilterMin = 3
 
+// boundQuantifiers rewrites unescaped + and * quantifiers into bounded
+// {1,250} and {0,250} forms, bounding regex worst cases. Contents of
+// character classes are left alone: there + and * are literals, and
+// rewriting them silently changes what the class matches. Escaped \+ and
+// \* are masked by the caller before this runs.
+func boundQuantifiers(pattern string) string {
+	var sb strings.Builder
+	sb.Grow(len(pattern))
+	inClass := false
+	for i := 0; i < len(pattern); i++ {
+		switch c := pattern[i]; {
+		case c == '\\' && i+1 < len(pattern):
+			sb.WriteByte(c)
+			i++
+			sb.WriteByte(pattern[i])
+		case c == '[' && !inClass:
+			inClass = true
+			sb.WriteByte(c)
+			// a ] right after [ or [^ is a literal, not the class end
+			if i+1 < len(pattern) && pattern[i+1] == '^' {
+				i++
+				sb.WriteByte(pattern[i])
+			}
+			if i+1 < len(pattern) && pattern[i+1] == ']' {
+				i++
+				sb.WriteByte(pattern[i])
+			}
+		case c == '[' && i+1 < len(pattern) && (pattern[i+1] == ':' || pattern[i+1] == '=' || pattern[i+1] == '.'):
+			// POSIX/perl class inside a character class: copy [:...:] verbatim
+			end := strings.Index(pattern[i+2:], string([]byte{pattern[i+1], ']'}))
+			if end == -1 {
+				sb.WriteByte(c)
+			} else {
+				sb.WriteString(pattern[i : i+2+end+2])
+				i += 2 + end + 1
+			}
+		case c == ']' && inClass:
+			inClass = false
+			sb.WriteByte(c)
+		case c == '+' && !inClass:
+			sb.WriteString("{1,250}")
+		case c == '*' && !inClass:
+			sb.WriteString("{0,250}")
+		default:
+			sb.WriteByte(c)
+		}
+	}
+	return sb.String()
+}
+
 // ParsePattern extracts information from a pattern, supporting both regex and simple patterns
 func ParsePattern(pattern string) (*ParsedPattern, error) {
 	parts := strings.Split(pattern, "\\;")
@@ -58,8 +108,7 @@ func ParsePattern(pattern string) (*ParsedPattern, error) {
 
 			regexPattern = strings.ReplaceAll(regexPattern, "\\+", "__escapedPlus__")
 			regexPattern = strings.ReplaceAll(regexPattern, "\\*", "__escapedStar__")
-			regexPattern = strings.ReplaceAll(regexPattern, "+", "{1,250}")
-			regexPattern = strings.ReplaceAll(regexPattern, "*", "{0,250}")
+			regexPattern = boundQuantifiers(regexPattern)
 			regexPattern = strings.ReplaceAll(regexPattern, "__escapedPlus__", "\\+")
 			regexPattern = strings.ReplaceAll(regexPattern, "__escapedStar__", "\\*")
 
