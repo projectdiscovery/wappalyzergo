@@ -148,7 +148,7 @@ func (s *Wappalyze) addPassiveFingerprints(uniqueFingerprints UniqueFingerprints
 		uniqueFingerprints.SetIfNotExists(app.application, app.version, app.confidence)
 	}
 
-	cookies := s.findSetCookie(normalizedHeaders)
+	cookies := s.findSetCookie(headers)
 	// Run cookie based fingerprinting if we have a set-cookie header
 	if len(cookies) > 0 {
 		for _, app := range s.checkCookies(cookies) {
@@ -237,7 +237,7 @@ func (s *Wappalyze) FingerprintWithTitle(headers map[string][]string, body []byt
 		uniqueFingerprints.SetIfNotExists(app.application, app.version, app.confidence)
 	}
 
-	cookies := s.findSetCookie(normalizedHeaders)
+	cookies := s.findSetCookie(headers)
 	// Run cookie based fingerprinting if we have a set-cookie header
 	if len(cookies) > 0 {
 		for _, app := range s.checkCookies(cookies) {
