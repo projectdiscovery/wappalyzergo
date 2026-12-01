@@ -1,10 +1,34 @@
 package wappalyzer
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
+
+func TestNewFromFileSupersede(t *testing.T) {
+	embedded, err := New()
+	require.NoError(t, err)
+	original, ok := embedded.GetFingerprints().Apps["jQuery"]
+	require.True(t, ok, "jQuery missing from embedded fingerprints")
+	require.NotEqual(t, "https://example.com/override", original.Website)
+
+	file := `{"apps":{"jQuery":{"website":"https://example.com/override","cats":[1]}}}`
+	path := filepath.Join(t.TempDir(), "fingerprints.json")
+	require.NoError(t, os.WriteFile(path, []byte(file), 0o644))
+
+	// supersede=false: the embedded fingerprint must win the name conflict
+	kept, err := NewFromFile(path, true, false)
+	require.NoError(t, err)
+	require.Equal(t, original.Website, kept.GetFingerprints().Apps["jQuery"].Website)
+
+	// supersede=true: the file fingerprint must win the name conflict
+	overridden, err := NewFromFile(path, true, true)
+	require.NoError(t, err)
+	require.Equal(t, "https://example.com/override", overridden.GetFingerprints().Apps["jQuery"].Website)
+}
 
 func TestCookiesDetect(t *testing.T) {
 	wappalyzer, err := New()

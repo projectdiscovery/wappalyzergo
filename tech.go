@@ -105,11 +105,10 @@ func (s *Wappalyze) loadFingerprintsFromFile(filePath string, loadEmbedded, supe
 		s.original = &embedded
 
 		for app, fingerprint := range fingerprintsStruct.Apps {
-			if _, ok := s.original.Apps[app]; ok && supersede {
-				s.original.Apps[app] = fingerprint
-			} else {
-				s.original.Apps[app] = fingerprint
+			if _, ok := s.original.Apps[app]; ok && !supersede {
+				continue
 			}
+			s.original.Apps[app] = fingerprint
 		}
 
 	} else {
