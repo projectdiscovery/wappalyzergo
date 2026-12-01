@@ -81,3 +81,29 @@ func TestVersionSelectionInFingerprinting(t *testing.T) {
 		}
 	})
 }
+
+func TestTernaryVersionEmptyOptionalGroup(t *testing.T) {
+	p, err := ParsePattern(`^(next)?.*$\;version:\1?next:`)
+	require.NoError(t, err)
+
+	matched, version := p.Evaluate("production")
+	require.True(t, matched)
+	require.Equal(t, "", version)
+
+	matched, version = p.Evaluate("next")
+	require.True(t, matched)
+	require.Equal(t, "next", version)
+}
+
+func TestTernaryVersionBothBranches(t *testing.T) {
+	p, err := ParsePattern(`foo(bar)?$\;version:\1?ent:com`)
+	require.NoError(t, err)
+
+	matched, version := p.Evaluate("foo")
+	require.True(t, matched)
+	require.Equal(t, "com", version)
+
+	matched, version = p.Evaluate("foobar")
+	require.True(t, matched)
+	require.Equal(t, "ent", version)
+}
