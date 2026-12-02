@@ -110,20 +110,27 @@ func (s *Wappalyze) getTitle(body []byte) string {
 	}
 }
 
-// getMetaNameAndContent gets name and content attributes from meta html token
+// getMetaNameAndContent gets name and content attributes from meta html token.
+// Open graph metadata uses the property attribute instead of name, so it is
+// used as the key when no name attribute is present.
 func getMetaNameAndContent(token html.Token) (string, string, bool) {
 	if len(token.Attr) < keyValuePairLength {
 		return "", "", false
 	}
 
-	var name, content string
+	var name, property, content string
 	for _, attr := range token.Attr {
 		switch attr.Key {
 		case "name":
 			name = attr.Val
+		case "property":
+			property = attr.Val
 		case "content":
 			content = attr.Val
 		}
+	}
+	if name == "" {
+		name = property
 	}
 	return name, content, true
 }
