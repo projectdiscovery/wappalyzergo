@@ -4,6 +4,8 @@ import (
 	"sort"
 	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
 func TestParsePattern(t *testing.T) {
@@ -402,4 +404,33 @@ func checkPatterns(t *testing.T, name string, patterns []*ParsedPattern, targets
 			}
 		}
 	}
+}
+
+// ParsePattern rewrites unbounded + and * quantifiers to bounded forms as a
+// ReDoS mitigation. Inside a character class + and * are literals, not
+// quantifiers, so the rewrite must leave class contents alone.
+func TestParsePatternKeepsClassContentsIntact(t *testing.T) {
+	// '+' inside the class must stay matchable: version strings like 1.2+3
+	// occur in real fingerprints ('^([\d+\.]+)$\;version:\1').
+	p, err := ParsePattern(`^([\d+\.]+)$\;version:\1`)
+	require.NoError(t, err)
+	matched, version := p.Evaluate("1.2+3")
+	require.True(t, matched)
+	require.Equal(t, "1.2+3", version)
+
+	// A negated class must still exclude '+': rewriting it to {1,250} both
+	// admits '+' (false positive) and rejects the digits it introduces
+	// (false negative). Real fingerprint: data-component-path="[^"+]jcr:
+	neg, err := ParsePattern(`"[^"+]jcr:`)
+	require.NoError(t, err)
+	matched, _ = neg.Evaluate(`"+jcr:`)
+	require.False(t, matched)
+	matched, _ = neg.Evaluate(`"2jcr:`)
+	require.True(t, matched)
+
+	// Quantifiers outside classes keep their bounded rewrite.
+	bounded, err := ParsePattern(`a+b*c`)
+	require.NoError(t, err)
+	require.Contains(t, bounded.regex.String(), "{1,250}")
+	require.Contains(t, bounded.regex.String(), "{0,250}")
 }
