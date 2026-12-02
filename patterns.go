@@ -406,6 +406,9 @@ func (p *ParsedPattern) extractVersion(submatches []string) (string, error) {
 }
 
 // evaluateVersionExpression handles ternary expressions in version strings.
+// By the time it runs, capture-group placeholders have been substituted, so
+// the text before the "?" is the matched group value: an empty value means
+// the group did not participate and the else branch applies.
 func evaluateVersionExpression(expression string, submatches []string) (string, error) {
 	if strings.Contains(expression, "?") {
 		parts := strings.Split(expression, "?")
@@ -418,16 +421,15 @@ func evaluateVersionExpression(expression string, submatches []string) (string, 
 			return "", fmt.Errorf("invalid true/false parts in ternary expression: %s", expression)
 		}
 
-		if trueFalseParts[0] != "" { // Simple existence check
-			if len(submatches) == 0 {
-				return trueFalseParts[1], nil
+		// An unsubstituted placeholder means the pattern has no such group,
+		// which counts as a non-participating (empty) group.
+		groupValue := parts[0]
+		if len(groupValue) > 1 && groupValue[0] == '\\' {
+			if _, err := strconv.Atoi(groupValue[1:]); err == nil {
+				groupValue = ""
 			}
-			return trueFalseParts[0], nil
 		}
-		if trueFalseParts[1] == "" {
-			if len(submatches) == 0 {
-				return "", nil
-			}
+		if groupValue != "" { // Simple existence check
 			return trueFalseParts[0], nil
 		}
 		return trueFalseParts[1], nil
