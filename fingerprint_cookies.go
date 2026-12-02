@@ -37,37 +37,70 @@ func (s *Wappalyze) normalizeCookies(cookies []string) map[string]string {
 // pairs. A space, comma or semicolon only separates cookies when what
 // follows is a new cookie name (a token immediately followed by '='), so
 // values containing those characters, such as "Expires=Wed, 21 Oct 2026
-// 07:28:00 GMT", stay intact.
+// 07:28:00 GMT", stay intact. A semicolon outside a quoted value always ends
+// the current pair, and bare attributes such as "Secure" or "HttpOnly" that
+// follow it are skipped.
 func splitCookiePairs(value string) []string {
 	var pairs []string
+	// start is the beginning of the current pair, or -1 while skipping
+	// attributes after a semicolon
 	start := 0
+	inQuote := false
 	for i := 0; i < len(value); i++ {
-		if value[i] != ' ' && value[i] != ',' && value[i] != ';' {
+		if value[i] == '"' {
+			if inQuote {
+				inQuote = false
+			} else if start >= 0 && i > 0 && value[i-1] == '=' {
+				inQuote = true
+			}
 			continue
 		}
-		// the boundary starts a new cookie only when what follows is a
-		// cookie name: a token of non-separator characters immediately
-		// followed by '='
-		j := i + 1
-		for j < len(value) && (value[j] == ' ' || value[j] == ',' || value[j] == ';') {
+		if inQuote || !isCookieSeparator(value[i]) {
+			continue
+		}
+		// consume the whole run of separators at once so long runs are
+		// only scanned a single time
+		semicolon := false
+		j := i
+		for j < len(value) && isCookieSeparator(value[j]) {
+			if value[j] == ';' {
+				semicolon = true
+			}
 			j++
 		}
 		tokenStart := j
-		for j < len(value) && value[j] != ' ' && value[j] != ',' && value[j] != ';' && value[j] != '=' {
+		i = tokenStart - 1
+
+		// the boundary starts a new cookie only when what follows is a
+		// cookie name: a token of non-separator characters immediately
+		// followed by '='
+		for j < len(value) && !isCookieSeparator(value[j]) && value[j] != '=' {
 			j++
 		}
-		if j == tokenStart || j == len(value) || value[j] != '=' {
+		isName := j != tokenStart && j < len(value) && value[j] == '='
+		if !semicolon && !isName {
 			continue
 		}
-		if pair := strings.Trim(value[start:i], " ,;"); pair != "" {
+		if start >= 0 {
+			if pair := strings.Trim(value[start:tokenStart], " ,;"); pair != "" {
+				pairs = append(pairs, pair)
+			}
+		}
+		start = -1
+		if isName {
+			start = tokenStart
+		}
+	}
+	if start >= 0 {
+		if pair := strings.Trim(value[start:], " ,;"); pair != "" {
 			pairs = append(pairs, pair)
 		}
-		start = i + 1
-	}
-	if pair := strings.Trim(value[start:], " ,;"); pair != "" {
-		pairs = append(pairs, pair)
 	}
 	return pairs
+}
+
+func isCookieSeparator(c byte) bool {
+	return c == ' ' || c == ',' || c == ';'
 }
 
 // findSetCookie collects the raw set-cookie header values. Unlike other
