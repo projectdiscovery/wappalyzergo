@@ -20603,13 +20603,13 @@
             "cats": [
                 67
             ],
-            "cookies": {
-                "co_consent": ""
+            "js": {
+                "__coConsent": ""
             },
             "scriptSrc": [
                 "cdn\\.cookieofficer\\.com/s/co-"
             ],
-            "description": "CookieOfficer is a consent management platform for websites with cookie scanning, automatic script blocking and Google Consent Mode v2 support.",
+            "description": "CookieOfficer is a consent management platform with cookie scanning, prior-consent script blocking, a consent log and Google Consent Mode v2 support.",
             "website": "https://cookieofficer.com",
             "icon": "CookieOfficer.svg"
         },
@@ -51224,19 +51224,23 @@
                 6,
                 1
             ],
+            "dom": {
+                "script[data-maho-script], script[data-maho-nodefer]": {
+                    "exists": ""
+                }
+            },
             "cookies": {
                 "maho_session": ""
             },
+            "js": {
+                "mahoFetch": "",
+                "mahoOnReady": ""
+            },
             "scriptSrc": [
-                "js/maho-autocomplete\\.js",
-                "js/maho-captcha\\.js",
-                "js/maho-dialog\\.js",
-                "js/maho-load-on-intent\\.js",
-                "js/maho-passkey-tools\\.js",
-                "js/maho-tree\\.js"
+                "/js/maho-(?:autocomplete|captcha|dialog|load-on-intent|passkey-tools|social-login|tree)[.-]",
+                "/mahominify/"
             ],
             "implies": [
-                "MySQL",
                 "PHP"
             ],
             "description": "Maho is a modern, open-source ecommerce platform forked from OpenMage, offering enhanced developer experience while maintaining Magento 1 compatibility.",
