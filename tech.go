@@ -245,15 +245,15 @@ func (s *Wappalyze) FingerprintWithTitle(headers map[string][]string, body []byt
 	}
 
 	// Check for stuff in the body finally
-	if strings.Contains(normalizedHeaders["content-type"], "text/html") {
-		bodyTech := s.checkBody(normalizedBody)
-		for _, app := range bodyTech {
-			uniqueFingerprints.SetIfNotExists(app.application, app.version, app.confidence)
-		}
-		title := s.getTitle(body)
-		return uniqueFingerprints.GetValues(), title
+	for _, app := range s.checkBody(normalizedBody) {
+		uniqueFingerprints.SetIfNotExists(app.application, app.version, app.confidence)
 	}
-	return uniqueFingerprints.GetValues(), ""
+
+	var title string
+	if strings.Contains(normalizedHeaders["content-type"], "text/html") {
+		title = s.getTitle(body)
+	}
+	return uniqueFingerprints.GetValues(), title
 }
 
 // FingerprintWithInfo identifies technologies on a target,
