@@ -508,6 +508,7 @@
                 "abp.version": "(.*)\\;version:\\1"
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "ABP Framework is a complete infrastructure to create modern web applications by following the best practices and conventions of software development.",
@@ -797,6 +798,7 @@
                 "abp.timing.utcClockProvider": ""
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "ASP.NET Boilerplate is a general purpose application framework especially designed for new modern web applications. It uses already familiar tools and implements best practices around them to provide you a SOLID development experience.",
@@ -10561,6 +10563,7 @@
                 "blazor\\.webassembly\\.js"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor",
@@ -17595,6 +17598,7 @@
                 "content-security-policy-report-only": "\\.clickhelp\\.com"
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "ClickHelp is an AI-powered all-in-one documentation tool designed to create, manage, and publish technical content.",
@@ -19263,6 +19267,7 @@
                 "commerce-server-software": ""
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://commerceserver.net",
@@ -22340,6 +22345,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.dnnsoftware.com/",
@@ -25672,6 +25678,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Dynamicweb is a all-in-one platform for content management, ecommerce, digital marketing​, product information management (PIM) and integration.",
@@ -26769,6 +26776,7 @@
                 "/ektron\\.javascript\\.ashx"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Ektron CMS is developed on the Microsoft .NET framework and is 100% ASP.NET. In 2015 Ektron merged with EPiServer.",
@@ -26880,6 +26888,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "The Elcom Platform is a web content management and intranet portal software written in Microsoft ASP.NET and SQL Server by Elcom Technology.",
@@ -29345,6 +29354,7 @@
                 "\u003cinput[^\u003e]+ name=\"parametricsearch"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET",
                 "Microsoft SharePoint"
             ],
@@ -32668,6 +32678,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.foroshgostar.com",
@@ -33030,6 +33041,7 @@
                 "\u003c!-- \\* freetextbox v\\d \\((\\d+\\.\\d+\\.\\d+)\\;version:\\1"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "FreeTextBox is a free open-source HTML Editor.",
@@ -37169,6 +37181,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://graffiticms.codeplex.com",
@@ -37201,6 +37214,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://grandnode.com",
@@ -39455,6 +39469,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "HighStore is an ecommerce platform from Iran.",
@@ -45128,6 +45143,9 @@
                 "AddClassUpward__Kartris": "",
                 "Hover__KartrisMenu": ""
             },
+            "implies": [
+                "Microsoft .NET"
+            ],
             "description": "Kartris is an open-source ecommerce platform built with ASP.NET, designed for managing online stores.",
             "website": "https://www.kartris.com",
             "icon": "Kartris.svg"
@@ -45374,6 +45392,7 @@
                 "server": "^kestrel"
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel",
@@ -46334,6 +46353,7 @@
                 "kmPageInfo": ""
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.kobimaster.com.tr",
@@ -46610,6 +46630,7 @@
                 "/kooboo"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://kooboo.com",
@@ -53788,6 +53809,13 @@
             "website": "https://mico-inc.com",
             "icon": "Mico.svg"
         },
+        "Microsoft .NET": {
+            "cats": [
+                18
+            ],
+            "description": ".NET is a Microsoft developer platform for building and running applications.",
+            "website": "https://dotnet.microsoft.com/"
+        },
         "Microsoft 365": {
             "cats": [
                 30,
@@ -53812,6 +53840,9 @@
             },
             "html": [
                 "\u003cinput[^\u003e]+name=\"__viewstate"
+            ],
+            "implies": [
+                "Microsoft .NET"
             ],
             "description": "ASP.NET is an open-source, server-side web-application framework designed for web development to produce dynamic web pages.",
             "website": "https://www.asp.net",
@@ -54172,6 +54203,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Milestone CMS is a SEO-first CMS that offers built-in advanced schema markups and Core Web Vitals conformance for improved search performance.",
@@ -55393,6 +55425,9 @@
             "headers": {
                 "x-powered-by": "mono"
             },
+            "implies": [
+                "Microsoft .NET"
+            ],
             "website": "https://mono-project.com",
             "cpe": "cpe:2.3:a:mono:mono:*:*:*:*:*:*:*:*",
             "icon": "Mono.png"
@@ -55988,7 +56023,8 @@
                 "_content/mudblazor/mudblazor\\.min\\.js"
             ],
             "implies": [
-                "Blazor"
+                "Blazor",
+                "Microsoft .NET"
             ],
             "description": "MudBlazor is a component library for Blazor implementing Material Design.",
             "website": "https://mudblazor.com/",
@@ -60488,6 +60524,7 @@
                 "\u003c!--[^\u003e]+published by open text web solutions"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "OpenText Web is a web content management platform that supports hybrid headless environments, allowing developers to use preferred tools and enabling marketers to author, test, and publish content seamlessly, with a focus on performance, scalability, and compliance​.",
@@ -60502,6 +60539,7 @@
                 "\u003c!--[^\u003e]+published by open text web solutions"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://websolutions.opentext.com",
@@ -60797,6 +60835,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Optimizely Content Management (formerly EPiServer) is digital content, ecommerce, and marketing management solution designed for editors and marketers.",
@@ -61173,6 +61212,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Orchard Core is an open-source modular and multi-tenant application framework built with ASP.NET Core, and a content management system (CMS).",
@@ -61194,6 +61234,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Orckestra is a provider of cloud-based digital unified and omnichannel commerce solutions for retail and manufacturing industries.",
@@ -61554,6 +61595,7 @@
                 "\u003clink[^\u003e]+/owa/auth/([\\d\\.]+)/themes/resources\\;version:\\1"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Outlook on the web is an information manager web app. It includes a web-based email client, a calendar tool, a contact manager, and a task manager.",
@@ -62749,6 +62791,7 @@
             },
             "implies": [
                 "IIS",
+                "Microsoft .NET",
                 "Microsoft ASP.NET",
                 "Windows Server"
             ],
@@ -62900,6 +62943,7 @@
             "implies": [
                 "Bootstrap",
                 "Handlebars",
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Parttrap ONE is a complete solution including PIM, CMS, business optimization and ERP integration.",
@@ -67862,6 +67906,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Progress Sitefinity is a content management system (CMS) that you use to create, store, manage, and present content on your website.",
@@ -70932,6 +70977,7 @@
             },
             "implies": [
                 "AngularJS",
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.rayo.ir",
@@ -74021,6 +74067,7 @@
             },
             "implies": [
                 "IIS",
+                "Microsoft .NET",
                 "Microsoft ASP.NET",
                 "Windows Server"
             ],
@@ -74952,6 +74999,7 @@
                 "sidearmsports": ""
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "SIDEARM Sports provides the software and technology that powers the websites, livestats, and video streaming for athletic programs North America.",
@@ -79759,6 +79807,9 @@
                 "(?:((?:\\d+\\.)+\\d+)\\/jquery\\.)?signal[rr](?:-)?(?:\\.min)?\\.js\\;version:\\1",
                 "(?:jquery\\.)?signal[rr](?:-((?:\\d+\\.)+\\d+))?(?:\\.min)?\\.js\\;version:\\1"
             ],
+            "implies": [
+                "Microsoft .NET"
+            ],
             "description": "Realtime web communication framework from Microsoft for ASP.NET.",
             "website": "https://dotnet.microsoft.com/es-es/apps/aspnet/signalr"
         },
@@ -80694,6 +80745,7 @@
                 "SitecoreUtilities": ""
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Sitecore provides web content management, and multichannel marketing automation software.",
@@ -81868,6 +81920,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Smartstore is an open-source ecommerce system with CMS capabilities.",
@@ -81885,6 +81938,7 @@
                 "\u003csection[^\u003e]+class=\"g-stage"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.smartstore.com",
@@ -89011,6 +89065,7 @@
             ],
             "implies": [
                 "IIS",
+                "Microsoft .NET",
                 "Microsoft ASP.NET",
                 "Windows Server"
             ],
@@ -93554,6 +93609,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Umbraco is an open-source Microsoft ASP.NET based content management system.",
@@ -94815,6 +94871,7 @@
                 "vs350\\.js"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.vpasp.com",
@@ -97020,6 +97077,9 @@
             "js": {
                 "voracio": ""
             },
+            "implies": [
+                "Microsoft .NET"
+            ],
             "description": "Voracio is a cloud SaaS ecommerce platform powered by Microsoft .NET and built on the Microsoft Azure cloud framework.",
             "website": "https://www.voracio.co.uk",
             "icon": "Voracio.svg"
@@ -98567,6 +98627,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "Web Wiz Forums is a web-based forum software that enables developers to create and manage online discussion boards or forums for engaging user interactions and community building.",
@@ -101736,6 +101797,7 @@
                 "/_bi_sps_v.+\\.js"
             ],
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "website": "https://www.xeora.org",
@@ -107495,6 +107557,7 @@
                 ]
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "nopCommerce is an open-source ecommerce solution based on Microsoft's ASP​.NET Core framework and MS SQL Server 2012 (or higher) backend database.",
@@ -107511,6 +107574,7 @@
                 }
             },
             "implies": [
+                "Microsoft .NET",
                 "Microsoft ASP.NET"
             ],
             "description": "nopStation is a one stop ecommerce solution with custom integrations and custom built plugins based on custom tailored requirements on top of nopCommerce.",
