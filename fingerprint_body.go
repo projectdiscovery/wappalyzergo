@@ -2,6 +2,7 @@ package wappalyzer
 
 import (
 	"bytes"
+	"strings"
 	"unsafe"
 
 	"golang.org/x/net/html"
@@ -86,25 +87,34 @@ func (s *Wappalyze) checkBody(body []byte) []matchPartResult {
 }
 
 func (s *Wappalyze) getTitle(body []byte) string {
-	var title string
-
-	// Tokenize the HTML document and check for fingerprints as required
+	// Tokenize the HTML document and return the first HTML <title>, as a
+	// browser does for document.title. A <title> inside <svg> or <math> names
+	// the graphic, not the page.
 	tokenizer := html.NewTokenizer(bytes.NewReader(body))
+	foreign := 0
 
 	for {
-		tt := tokenizer.Next()
-		switch tt {
+		switch tokenizer.Next() {
 		case html.ErrorToken:
-			return title
+			return ""
 		case html.StartTagToken:
 			token := tokenizer.Token()
 			switch token.Data {
+			case "svg", "math":
+				foreign++
 			case "title":
+				if foreign > 0 {
+					continue
+				}
 				// Next text token will be the actual title of the page
 				if tokenType := tokenizer.Next(); tokenType != html.TextToken {
 					continue
 				}
-				title = tokenizer.Token().Data
+				return strings.Join(strings.Fields(tokenizer.Token().Data), " ")
+			}
+		case html.EndTagToken:
+			if name, _ := tokenizer.TagName(); foreign > 0 && (string(name) == "svg" || string(name) == "math") {
+				foreign--
 			}
 		}
 	}
