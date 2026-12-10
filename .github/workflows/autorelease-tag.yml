@@ -21,6 +21,6 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/fingerprint-update.yml' &&
         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
       )
-    uses: projectdiscovery/workflows/.github/workflows/auto-release.yaml@aff1fb3353633181a1363087e0a40d1124b13d64 # v1.0.0
+    uses: projectdiscovery/workflows/.github/workflows/auto-release.yaml@c383a44cb8f8b530cd0c9fd39e6c70ecfee0f78f # v1.1.0
     permissions:
       contents: write
