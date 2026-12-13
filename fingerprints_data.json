@@ -9192,6 +9192,76 @@
             "website": "https://www.barion.com",
             "icon": "Barion.svg"
         },
+        "Barn2 Document Library": {
+            "cats": [
+                87
+            ],
+            "dom": {
+                "link[href*='/wp-content/plugins/document-library-lite/'], link[href*='/wp-content/plugins/document-library-pro/']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "/wp-content/plugins/document-library-(?:lite|pro)/"
+            ],
+            "description": "Barn2 Document Library is a WordPress plugin, with free (Lite) and Pro editions, that lists documents in searchable tables, grids or folders.",
+            "website": "https://barn2.com/wordpress-plugins/document-library-pro/",
+            "icon": "Barn2.svg"
+        },
+        "Barn2 Posts Table": {
+            "cats": [
+                87
+            ],
+            "dom": {
+                "link[href*='/wp-content/plugins/posts-data-table/'], link[href*='/wp-content/plugins/posts-table-pro/']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "/wp-content/plugins/posts-(?:data-table|table-pro)/"
+            ],
+            "description": "Barn2 Posts Table is a WordPress plugin, with free and Pro editions, that lists posts, pages or custom post types in a searchable, sortable table.",
+            "website": "https://barn2.com/wordpress-plugins/posts-table-pro/",
+            "icon": "Barn2.svg"
+        },
+        "Barn2 WooCommerce Product Table": {
+            "cats": [
+                87
+            ],
+            "dom": {
+                "link[href*='/wp-content/plugins/woocommerce-product-table/']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "/wp-content/plugins/woocommerce-product-table/"
+            ],
+            "implies": [
+                "WooCommerce"
+            ],
+            "description": "Barn2 WooCommerce Product Table is a WordPress plugin that lists products in a searchable, sortable order form table with variations, quantity boxes and add to cart buttons.",
+            "website": "https://barn2.com/wordpress-plugins/woocommerce-product-table/",
+            "icon": "Barn2.svg"
+        },
+        "Barn2 WooCommerce Product Tabs": {
+            "cats": [
+                87
+            ],
+            "dom": {
+                "link[href*='/wp-content/plugins/woocommerce-product-tabs/'], link[href*='/wp-content/plugins/woocommerce-product-tabs-pro/']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "/wp-content/plugins/woocommerce-product-tabs(?:-pro)?/"
+            ],
+            "implies": [
+                "WooCommerce"
+            ],
+            "description": "Barn2 WooCommerce Product Tabs is a WordPress plugin, with free and Pro editions, that adds custom tabs to product pages, either globally or per product.",
+            "website": "https://barn2.com/wordpress-plugins/woocommerce-product-tabs/",
+            "icon": "Barn2.svg"
+        },
         "Base": {
             "cats": [
                 6
@@ -15337,6 +15407,19 @@
             "website": "https://www.carts.guru",
             "icon": "Carts Guru.png"
         },
+        "Cartsome": {
+            "cats": [
+                6
+            ],
+            "meta": {
+                "generator": [
+                    "^cartsome$"
+                ]
+            },
+            "description": "Cartsome is a software-as-a-service ecommerce platform for running online shops.",
+            "website": "https://cartsome.com",
+            "icon": "Cartsome.svg"
+        },
         "Cartum": {
             "cats": [
                 6
@@ -16824,6 +16907,14 @@
             ],
             "description": "Cisco networking, collaboration and security services domain verification.",
             "website": "https://www.cisco.com",
+            "icon": "Cisco.svg"
+        },
+        "Cisco Intersight": {
+            "cats": [
+                19
+            ],
+            "description": "Cisco Intersight is a cloud-based infrastructure management platform.",
+            "website": "https://intersight.com",
             "icon": "Cisco.svg"
         },
         "Citizen Space": {
@@ -23296,6 +23387,14 @@
             "website": "https://www.delivra.com",
             "icon": "Delivra.svg"
         },
+        "Dell Technologies": {
+            "cats": [
+                19
+            ],
+            "description": "Dell Technologies provides a domain verification service for its business customers.",
+            "website": "https://www.dell.com",
+            "icon": "Dell.svg"
+        },
         "Delm": {
             "cats": [
                 100
@@ -25306,6 +25405,31 @@
             ],
             "website": "https://www.dropbox.com",
             "icon": "Dropbox.svg"
+        },
+        "Dropify": {
+            "cats": [
+                6
+            ],
+            "js": {
+                "Dropify.store": ""
+            },
+            "headers": {
+                "x-powered-by": "^dropify$"
+            },
+            "scriptSrc": [
+                "[/.]static-content-dropify\\.com/"
+            ],
+            "meta": {
+                "generator": [
+                    "^dropify$"
+                ]
+            },
+            "implies": [
+                "Next.js"
+            ],
+            "description": "Dropify is a hosted ecommerce platform for cash-on-delivery stores, mainly in North Africa and the Middle East.",
+            "website": "https://dropify.shop",
+            "icon": "Dropify.svg"
         },
         "Droplabs": {
             "cats": [
@@ -29604,6 +29728,30 @@
             "description": "Faire is an online wholesale marketplace embed that enables retailers to browse and purchase products directly from independent brands within their existing platform.",
             "website": "https://www.faire.com",
             "icon": "Faire.svg"
+        },
+        "FalakCart": {
+            "cats": [
+                6
+            ],
+            "dom": {
+                "[data-falak-part]": {
+                    "exists": ""
+                },
+                "falak-maintenance-alert": {
+                    "exists": ""
+                }
+            },
+            "cookies": {
+                "falakcart-session": ""
+            },
+            "meta": {
+                "generator": [
+                    "^falakcart$"
+                ]
+            },
+            "description": "FalakCart is an ecommerce platform for creating and hosting online stores, primarily serving merchants in Saudi Arabia and the Gulf region.",
+            "website": "https://falakcart.com",
+            "icon": "FalakCart.svg"
         },
         "FalguniThemes Nisarg": {
             "cats": [
@@ -34562,6 +34710,27 @@
             ],
             "website": "https://www.genexus.com/",
             "icon": "GeneXus.png"
+        },
+        "General Translation": {
+            "cats": [
+                59,
+                89
+            ],
+            "cookies": {
+                "generaltranslation.enable-i18n": "",
+                "generaltranslation.locale": "",
+                "generaltranslation.locale-routing-enabled": "",
+                "generaltranslation.referrer-locale": ""
+            },
+            "js": {
+                "__generaltranslation": ""
+            },
+            "headers": {
+                "x-generaltranslation-locale": ""
+            },
+            "description": "General Translation is an internationalization platform with open-source i18n libraries for React, Next.js and Vue and an AI translation service.",
+            "website": "https://generaltranslation.com",
+            "icon": "GeneralTranslation.svg"
         },
         "GenerateBlocks": {
             "cats": [
@@ -39945,6 +40114,9 @@
             "cats": [
                 6
             ],
+            "cookies": {
+                "horoshop_phpsessid": ""
+            },
             "js": {
                 "Horoshop.Widgets": "",
                 "horoshopReCaptcha": "",
@@ -45440,6 +45612,30 @@
             "website": "https://keybase.io/",
             "icon": "Keybase.svg"
         },
+        "Keycloak": {
+            "cats": [
+                69
+            ],
+            "dom": {
+                "form#kc-form-login": {
+                    "exists": ""
+                },
+                "link[href*='/common/keycloak/']": {
+                    "exists": ""
+                }
+            },
+            "cookies": {
+                "kc_auth_session_hash": "",
+                "kc_restart": ""
+            },
+            "scriptSrc": [
+                "/resources/[a-z0-9]+/(?:account|admin|login)/keycloak(?:\\.v\\d)?/"
+            ],
+            "description": "Keycloak is an open-source identity and access management server that provides single sign-on over OpenID Connect and SAML.",
+            "website": "https://www.keycloak.org",
+            "cpe": "cpe:2.3:a:redhat:keycloak:*:*:*:*:*:*:*:*",
+            "icon": "Keycloak.svg"
+        },
         "Keymailer": {
             "cats": [
                 32
@@ -48033,6 +48229,24 @@
             "description": "Legal Monster is a consent and privacy management solution, which helps businesses maintain compliance with ePrivacy, marketing requirements and General Data Protection Regulation (GDPR).",
             "website": "https://www.legalmonster.com",
             "icon": "Legal Monster.svg"
+        },
+        "Lemmy": {
+            "cats": [
+                2
+            ],
+            "dom": {
+                "a.nav-link[href='https://join-lemmy.org/donate']": {
+                    "exists": ""
+                }
+            },
+            "js": {
+                "isoData.lemmy_external_host": "",
+                "isoData.site_res.version": "^([\\d.]+)\\;version:\\1"
+            },
+            "description": "Lemmy is a free, open-source link aggregator and discussion platform that federates with other servers over ActivityPub.",
+            "website": "https://join-lemmy.org",
+            "cpe": "cpe:2.3:a:join-lemmy:lemmy:*:*:*:*:*:*:*:*",
+            "icon": "Lemmy.svg"
         },
         "Lemon Squeezy": {
             "cats": [
@@ -53494,6 +53708,27 @@
             "description": "MetaSlider is a WordPress plugin for adding responsive sliders and carousels to websites.",
             "website": "https://www.metaslider.com",
             "icon": "MetaSlider.svg"
+        },
+        "Metabase": {
+            "cats": [
+                10
+            ],
+            "dom": {
+                "script#_metabaseBootstrap": {
+                    "exists": ""
+                }
+            },
+            "cookies": {
+                "metabase.device": ""
+            },
+            "js": {
+                "MetabaseBootstrap": "",
+                "MetabaseBootstrap.version.tag": "^v([\\d.]+)$\\;version:\\1"
+            },
+            "description": "Metabase is an open-source business intelligence tool for querying databases and building dashboards.",
+            "website": "https://www.metabase.com",
+            "cpe": "cpe:2.3:a:metabase:metabase:*:*:*:*:*:*:*:*",
+            "icon": "Metabase.svg"
         },
         "Meteor": {
             "cats": [
@@ -59207,6 +59442,22 @@
             "description": "Odoo is business management software which includes CRM, ecommerce, billing, accounting, manufacturing, warehouse, project management, and inventory management.",
             "website": "https://odoo.com",
             "cpe": "cpe:2.3:a:odoo:odoo:*:*:*:*:*:*:*:*",
+            "icon": "Odoo.svg"
+        },
+        "Odoo eCommerce": {
+            "cats": [
+                6
+            ],
+            "dom": {
+                "a[href*='/shop/cart'] .my_cart_quantity": {
+                    "exists": ""
+                }
+            },
+            "implies": [
+                "Odoo"
+            ],
+            "description": "Odoo eCommerce is the online store module of the Odoo business management software.",
+            "website": "https://www.odoo.com/app/ecommerce",
             "icon": "Odoo.svg"
         },
         "Offerista": {
@@ -67531,6 +67782,23 @@
             "description": "Privasee is a self-compliance tool designed to simplify GDPR for SMEs, enabling them to understand their data and mitigate risks effectively.",
             "website": "https://www.privasee.io",
             "icon": "Privasee.svg"
+        },
+        "PrivateBin": {
+            "cats": [
+                19
+            ],
+            "dom": {
+                "a[href*='github.com/PrivateBin/PrivateBin']": {
+                    "exists": ""
+                }
+            },
+            "scriptSrc": [
+                "js/privatebin\\.js\\?([\\d.]+)\\;version:\\1"
+            ],
+            "description": "PrivateBin is a free, open-source pastebin in which the server has zero knowledge of the pasted data, which is encrypted and decrypted in the browser.",
+            "website": "https://privatebin.info",
+            "cpe": "cpe:2.3:a:privatebin:privatebin:*:*:*:*:*:*:*:*",
+            "icon": "PrivateBin.svg"
         },
         "Prive": {
             "cats": [
@@ -76657,6 +76925,22 @@
             },
             "website": "https://www.seamlesscms.com",
             "icon": "SeamlessCMS.png"
+        },
+        "SearXNG": {
+            "cats": [
+                29
+            ],
+            "scriptSrc": [
+                "/static/themes/[\\w-]+/sxng-core\\.min\\.js"
+            ],
+            "meta": {
+                "generator": [
+                    "^searxng/([\\d.]+)\\;version:\\1"
+                ]
+            },
+            "description": "SearXNG is a free, open-source metasearch engine that aggregates results from other search services without tracking its users.",
+            "website": "https://docs.searxng.org",
+            "icon": "SearXNG.svg"
         },
         "Search Magic": {
             "cats": [
@@ -101296,6 +101580,14 @@
             "website": "https://www.wowza.com/video/player",
             "icon": "wowza.svg"
         },
+        "Wrike": {
+            "cats": [
+                19
+            ],
+            "description": "Wrike is a cloud-based project management and collaboration platform.",
+            "website": "https://www.wrike.com",
+            "icon": "Wrike.png"
+        },
         "Wt": {
             "cats": [
                 18
@@ -105206,6 +105498,21 @@
             "website": "https://commercetools.com",
             "icon": "commercetools.svg"
         },
+        "consentmanager": {
+            "cats": [
+                67
+            ],
+            "js": {
+                "cmpmngr.host": "",
+                "cmpmngr_queryfile": ""
+            },
+            "scriptSrc": [
+                "consentmanager\\.net/delivery/"
+            ],
+            "description": "consentmanager is a consent management platform (CMP) for GDPR, CCPA and other privacy regulations.",
+            "website": "https://www.consentmanager.net",
+            "icon": "consentmanager.svg"
+        },
         "core-js": {
             "cats": [
                 59
@@ -106084,7 +106391,7 @@
             ],
             "meta": {
                 "generator": [
-                    "drupal ([\\d]+) \\(http:\\/\\/drupal\\.org\\) \\+ govcms\\;version:\\1"
+                    "drupal ([\\d]+) \\(http://drupal\\.org\\) \\+ govcms\\;version:\\1"
                 ]
             },
             "implies": [
@@ -107469,6 +107776,20 @@
             "description": "n8n is a source-available workflow automation tool that allows you to connect various services and build automated workflows with a visual node-based editor.",
             "website": "https://n8n.io",
             "icon": "n8n.svg"
+        },
+        "next-intl": {
+            "cats": [
+                89,
+                59
+            ],
+            "dom": {
+                "script:not([src])": {
+                    "text": "(?:\\\\\"formats\\\\\":[^,]{0,40},\\\\\"locale\\\\\":\\\\\"[\\w-]{2,20}\\\\\",\\\\\"messages\\\\\":|\\\\\"now\\\\\":\\\\\"\\$(?:undefined|D\\d{4}-\\d\\d-\\d\\dT[\\d:.]{8,16}Z)\\\\\",\\\\\"timeZone\\\\\":|\\\\\"locale\\\\\":\\\\\"[\\w$-]{2,20}\\\\\",\\\\\"localeCookie\\\\\":)"
+                }
+            },
+            "description": "next-intl is an internationalization library for Next.js.",
+            "website": "https://next-intl.dev",
+            "icon": "next-intl.svg"
         },
         "nghttpx - HTTP/2 proxy": {
             "cats": [
