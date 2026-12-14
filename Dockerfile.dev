@@ -1,0 +1,19 @@
+# Development Dockerfile for hot-reloading development
+FROM golang:1.24-alpine
+
+# Install dependencies
+RUN apk add --no-cache git ca-certificates tzdata bash
+
+WORKDIR /app
+
+# Copy go mod files first for better caching
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Install air for hot-reloading (optional)
+# RUN curl -sfL https://raw.githubusercontent.com/cosmtrek/air/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.49.0
+
+CMD ["go", "run", "./cmd/webalyzer/main.go", "https://example.com"]

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  webalyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/ashcoft/webalyzer:latest
+    container_name: webalyzer
+    environment:
+      - TZ=UTC
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+    command: ["https://example.com"]
+    healthcheck:
+      test: ["CMD", "/app/webalyzer", "https://example.com"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  webalyzer-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: webalyzer-dev
+    container_name: webalyzer-dev
+    environment:
+      - TZ=UTC
+    volumes:
+      - .:/app
+    command: ["dev"]
+    ports:
+      - "8080:8080"
+    stdin_open: true
+    tty: true
+
+networks:
+  default:
+    name: webalyzer-network

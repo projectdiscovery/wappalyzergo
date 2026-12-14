@@ -11,6 +11,7 @@ Uses data from
 - Very simple and easy to use, with clean codebase.
 - Normalized regexes + auto-updating database of wappalyzer fingerprints.
 - Optimized for performance: parsing HTML manually for best speed.
+- Docker support for containerized deployment
 
 ### Using *go install*
 
@@ -73,3 +74,55 @@ fingerprints, err := wappalyzerClient.FingerprintWithRuntime(
 If runtime collection returns an error, the result still includes passive
 matches and any matches found before the failure. Other browser integrations
 can implement `wappalyzer.RuntimeCollector` without importing the Rod adapter.
+
+## Docker Support
+
+This project includes Docker support for easy deployment and testing.
+
+### Build the Docker image
+
+```bash
+docker build -t webalyzer .
+```
+
+### Run with Docker
+
+```bash
+# Basic usage
+docker run --rm webalyzer https://example.com
+
+# With custom URL
+docker run --rm webalyzer https://github.com/ashcoft/webalyzer
+
+# Interactive mode
+docker run --rm -it webalyzer
+```
+
+### Docker Compose
+
+A `docker-compose.yml` file is provided for development:
+
+```bash
+# Build and run
+docker-compose up
+
+# Run with a specific URL
+docker-compose run --rm webalyzer https://example.com
+
+# Development mode with hot-reload
+docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+```
+
+### GitHub Container Registry
+
+Pre-built images are available at `ghcr.io/ashcoft/webalyzer`:
+
+```bash
+docker pull ghcr.io/ashcoft/webalyzer:latest
+docker run --rm ghcr.io/ashcoft/webalyzer https://example.com
+```
+
+Images are automatically built and pushed to GHCR on:
+- New releases (tagged images: `v1.0.0`, `v1.0`, etc.)
+- Pushes to the `main` branch (latest image)
+- Pull requests (test images)

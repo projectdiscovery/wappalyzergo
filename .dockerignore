@@ -1,0 +1,47 @@
+# Git
+.git
+.gitignore
+
+# Go
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+/.idea
+/.vscode
+/go.sum
+/pkg
+
+# Build
+/dist
+/bin
+/build
+/out
+
+# Documentation
+*.md
+/docs
+/.github
+/LICENSE
+
+# Tests and examples
+/test
+/_examples
+/*_test.go
+/testdata
+
+# Docker
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Environment
+.env
+.env.*
+*.pem
+*.key
+
+# Other
+.DS_Store
+Thumbs.db
