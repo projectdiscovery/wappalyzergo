@@ -152,3 +152,41 @@ func Test_FingerprintWithInfo(t *testing.T) {
 	require.Equal(t, "Liferay.svg", value.Icon, "could not get correct icon")
 	require.ElementsMatch(t, []string{"CMS"}, value.Categories, "could not get correct categories")
 }
+
+func TestFingerprintWithCatsVersionedApps(t *testing.T) {
+	wappalyzer, err := New()
+	require.NoError(t, err)
+
+	headers := map[string][]string{
+		"liferay-portal": {"testserver 7.3.5"},
+		"Server":         {"now"},
+	}
+	body := []byte(`<html><head><meta name="generator" content="mura cms 1"></head></html>`)
+
+	info := wappalyzer.FingerprintWithInfo(headers, body)
+	cats := wappalyzer.FingerprintWithCats(headers, body)
+
+	require.Contains(t, cats, "Liferay:7.3.5")
+	require.Equal(t, wappalyzer.GetFingerprints().Apps["Liferay"].Cats, cats["Liferay:7.3.5"].Cats)
+	require.Contains(t, cats, "Mura CMS:1")
+	require.Equal(t, wappalyzer.GetFingerprints().Apps["Mura CMS"].Cats, cats["Mura CMS:1"].Cats)
+	require.Contains(t, cats, "Vercel")
+	require.Len(t, cats, len(info))
+
+	t.Run("colon-in-app-name", func(t *testing.T) {
+		fp := `{"apps":{"Re:amaze":{"headers":{"x-reamaze":"^([\\d.]+)$\\;version:\\1"},"cats":[52]}}}`
+		path := filepath.Join(t.TempDir(), "fingerprints.json")
+		require.NoError(t, os.WriteFile(path, []byte(fp), 0o644))
+
+		custom, err := NewFromFile(path, false, false)
+		require.NoError(t, err)
+
+		h := map[string][]string{"X-Reamaze": {"2.4.1"}}
+		gotCats := custom.FingerprintWithCats(h, nil)
+		gotInfo := custom.FingerprintWithInfo(h, nil)
+
+		require.Contains(t, gotCats, "Re:amaze:2.4.1")
+		require.Equal(t, []int{52}, gotCats["Re:amaze:2.4.1"].Cats)
+		require.Contains(t, gotInfo, "Re:amaze:2.4.1")
+	})
+}

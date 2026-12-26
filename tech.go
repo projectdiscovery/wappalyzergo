@@ -263,22 +263,30 @@ func (s *Wappalyze) FingerprintWithTitle(headers map[string][]string, body []byt
 //
 // Body should not be mutated while this function is being called, or it may
 // lead to unexpected things.
+func (s *Wappalyze) lookupFingerprint(app string) (*CompiledFingerprint, bool) {
+	if fingerprint, ok := s.fingerprints.Apps[app]; ok {
+		return fingerprint, true
+	}
+	if idx := strings.LastIndex(app, versionSeparator); idx > 0 {
+		if fingerprint, ok := s.fingerprints.Apps[app[:idx]]; ok {
+			return fingerprint, true
+		}
+	}
+	if name, _, found := strings.Cut(app, versionSeparator); found {
+		if fingerprint, ok := s.fingerprints.Apps[name]; ok {
+			return fingerprint, true
+		}
+	}
+	return nil, false
+}
+
 func (s *Wappalyze) FingerprintWithInfo(headers map[string][]string, body []byte) map[string]AppInfo {
 	apps := s.Fingerprint(headers, body)
 	result := make(map[string]AppInfo, len(apps))
 
 	for app := range apps {
-		if fingerprint, ok := s.fingerprints.Apps[app]; ok {
+		if fingerprint, ok := s.lookupFingerprint(app); ok {
 			result[app] = AppInfoFromFingerprint(fingerprint)
-		}
-
-		// Handle colon separated values
-		if strings.Contains(app, versionSeparator) {
-			if parts := strings.Split(app, versionSeparator); len(parts) == 2 {
-				if fingerprint, ok := s.fingerprints.Apps[parts[0]]; ok {
-					result[app] = AppInfoFromFingerprint(fingerprint)
-				}
-			}
 		}
 	}
 
@@ -311,7 +319,7 @@ func (s *Wappalyze) FingerprintWithCats(headers map[string][]string, body []byte
 	result := make(map[string]CatsInfo, len(apps))
 
 	for app := range apps {
-		if fingerprint, ok := s.fingerprints.Apps[app]; ok {
+		if fingerprint, ok := s.lookupFingerprint(app); ok {
 			result[app] = CatsInfo{
 				Cats: fingerprint.cats,
 			}
