@@ -263,6 +263,20 @@ func (s *Wappalyze) FingerprintWithTitle(headers map[string][]string, body []byt
 //
 // Body should not be mutated while this function is being called, or it may
 // lead to unexpected things.
+func (s *Wappalyze) FingerprintWithInfo(headers map[string][]string, body []byte) map[string]AppInfo {
+	apps := s.Fingerprint(headers, body)
+	result := make(map[string]AppInfo, len(apps))
+
+	for app := range apps {
+		if fingerprint, ok := s.lookupFingerprint(app); ok {
+			result[app] = AppInfoFromFingerprint(fingerprint)
+		}
+	}
+
+	return result
+}
+
+// lookupFingerprint resolves an exact or versioned technology key to its compiled fingerprint.
 func (s *Wappalyze) lookupFingerprint(app string) (*CompiledFingerprint, bool) {
 	if fingerprint, ok := s.fingerprints.Apps[app]; ok {
 		return fingerprint, true
@@ -278,19 +292,6 @@ func (s *Wappalyze) lookupFingerprint(app string) (*CompiledFingerprint, bool) {
 		}
 	}
 	return nil, false
-}
-
-func (s *Wappalyze) FingerprintWithInfo(headers map[string][]string, body []byte) map[string]AppInfo {
-	apps := s.Fingerprint(headers, body)
-	result := make(map[string]AppInfo, len(apps))
-
-	for app := range apps {
-		if fingerprint, ok := s.lookupFingerprint(app); ok {
-			result[app] = AppInfoFromFingerprint(fingerprint)
-		}
-	}
-
-	return result
 }
 
 func AppInfoFromFingerprint(fingerprint *CompiledFingerprint) AppInfo {
