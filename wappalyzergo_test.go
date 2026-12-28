@@ -189,4 +189,10 @@ func TestFingerprintWithCatsVersionedApps(t *testing.T) {
 		require.Equal(t, []int{52}, gotCats["Re:amaze:2.4.1"].Cats)
 		require.Contains(t, gotInfo, "Re:amaze:2.4.1")
 	})
+
+	t.Run("colon-in-version", func(t *testing.T) {
+		h := map[string][]string{"Arastta": {"1:2"}}
+		require.Contains(t, wappalyzer.FingerprintWithCats(h, nil), "Arastta:1:2")
+		require.Contains(t, wappalyzer.FingerprintWithInfo(h, nil), "Arastta:1:2")
+	})
 }
