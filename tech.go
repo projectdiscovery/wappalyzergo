@@ -198,7 +198,11 @@ func (u UniqueFingerprints) SetIfNotExists(value, version string, confidence int
 			updatedConfidence = 100
 		}
 		new.confidence = updatedConfidence
-		if new.version == "" && version != "" {
+		// A later part of the response can know the version better than an
+		// earlier one: a header that names the major release says 6 while the
+		// page title says 6.4.1. Keeping the first non-empty version reported
+		// the coarser one, because the header is checked before the body.
+		if version != "" && (new.version == "" || isMoreSpecific(version, new.version)) {
 			new.version = version
 		}
 		u.values[value] = new
