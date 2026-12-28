@@ -107,3 +107,56 @@ func TestTernaryVersionBothBranches(t *testing.T) {
 	require.True(t, matched)
 	require.Equal(t, "ent", version)
 }
+
+// A version expression that names a group the pattern does not have used to be
+// reported as written: the embedded data has two of them, and the Magento
+// scriptSrc fingerprint answered "Magento:\1" for any page with that path.
+func TestExtractVersionReportsNoVersionForAMissingGroup(t *testing.T) {
+	p, err := ParsePattern(`skin/frontend/\;version:\1`)
+	require.NoError(t, err)
+	matched, version := p.Evaluate("/skin/frontend/base/default/js/ie6.js")
+	require.True(t, matched, "the fingerprint still matches")
+	require.Equal(t, "", version, "a placeholder is not a version")
+}
+
+// The placeholders are substituted in one pass, so \1 cannot rewrite the start
+// of \10 and report the first group followed by a zero.
+func TestExtractVersionSubstitutesTenGroupsInOnePass(t *testing.T) {
+	p, err := ParsePattern(`(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)\;version:\10.\1`)
+	require.NoError(t, err)
+	matched, version := p.Evaluate("abcdefghij")
+	require.True(t, matched)
+	require.Equal(t, "j.a", version, "the tenth group and the first, not 0 and a")
+}
+
+// A ternary picks its branch from whether the group took part, and the branch
+// it picks still has its own placeholders substituted.
+func TestExtractVersionTernaryReadsTheSubmatches(t *testing.T) {
+	p, err := ParsePattern(`ver-([0-9.]+)(-beta([0-9]+))?\;version:\2?beta \3:\1`)
+	require.NoError(t, err)
+
+	matched, version := p.Evaluate("ver-2.1-beta7")
+	require.True(t, matched)
+	require.Equal(t, "beta 7", version, "a participating group takes the true branch")
+
+	matched, version = p.Evaluate("ver-2.1")
+	require.True(t, matched)
+	require.Equal(t, "2.1", version, "a group that did not take part takes the else branch")
+}
+
+// The end-to-end shape of the same defect: no detected technology may carry a
+// placeholder in its version, because callers parse and print that string.
+func TestFingerprintNeverReportsAPlaceholderVersion(t *testing.T) {
+	w, err := New()
+	require.NoError(t, err)
+
+	bodies := [][]byte{
+		[]byte(`<html><head><script src="/skin/frontend/base/default/js/ie6.js"></script></head></html>`),
+		[]byte(`<html><head><script src="/jcomponent.js"></script></head></html>`),
+	}
+	for _, body := range bodies {
+		for tech := range w.Fingerprint(map[string][]string{"Content-Type": {"text/html"}}, body) {
+			require.NotContains(t, tech, `\`, "a detected technology carries a version placeholder")
+		}
+	}
+}

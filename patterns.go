@@ -434,55 +434,75 @@ func asciiLiteralCover(text string) [][]string {
 
 const unicodeASCIIMax = 127
 
+// versionPlaceholder matches a \N reference to a capture group.
+var versionPlaceholder = regexp.MustCompile(`\\[0-9]+`)
+
 // extractVersion uses the provided pattern to extract version information from a target string.
+//
+// A version expression that cannot be built is reported as no version at all:
+// the fingerprint still matches, but a value like `\1` is not a version, and
+// handing it to a caller is worse than saying nothing. Two fingerprints in the
+// embedded data reference a group their pattern does not have, and used to
+// report `Magento:\1`.
 func (p *ParsedPattern) extractVersion(submatches []string) (string, error) {
 	if len(submatches) == 0 {
 		return "", nil // No matches found
 	}
 
-	result := p.Version
-	for i, match := range submatches[1:] { // Start from 1 to skip the entire match
-		placeholder := fmt.Sprintf("\\%d", i+1)
-		result = strings.ReplaceAll(result, placeholder, match)
-	}
-
-	// Evaluate any ternary expressions in the result
-	result, err := evaluateVersionExpression(result, submatches[1:])
+	// Evaluate any ternary expressions first: whether its group took part
+	// decides the branch, and that has to be read from the submatches, not
+	// from the text before substitution.
+	result, err := evaluateVersionExpression(p.Version, submatches[1:])
 	if err != nil {
 		return "", err
+	}
+
+	// One pass over the placeholders, so \1 cannot rewrite the start of \10,
+	// and so a group that the pattern does not have leaves the version unknown
+	// instead of printing the placeholder.
+	unresolved := false
+	result = versionPlaceholder.ReplaceAllStringFunc(result, func(placeholder string) string {
+		n, err := strconv.Atoi(placeholder[1:])
+		if err != nil || n >= len(submatches) {
+			unresolved = true
+			return ""
+		}
+		return submatches[n]
+	})
+	if unresolved {
+		return "", nil
 	}
 	return strings.TrimSpace(result), nil
 }
 
 // evaluateVersionExpression handles ternary expressions in version strings.
-// By the time it runs, capture-group placeholders have been substituted, so
-// the text before the "?" is the matched group value: an empty value means
-// the group did not participate and the else branch applies.
+//
+// The text before the "?" names the group whose participation picks the
+// branch, and it is read from the submatches: a group that did not take part,
+// or one the pattern does not have, answers the else branch. Both branches are
+// returned as written, so the caller still substitutes their placeholders.
 func evaluateVersionExpression(expression string, submatches []string) (string, error) {
-	if strings.Contains(expression, "?") {
-		parts := strings.Split(expression, "?")
-		if len(parts) != 2 {
-			return "", fmt.Errorf("invalid ternary expression: %s", expression)
-		}
-
-		trueFalseParts := strings.Split(parts[1], ":")
-		if len(trueFalseParts) != 2 {
-			return "", fmt.Errorf("invalid true/false parts in ternary expression: %s", expression)
-		}
-
-		// An unsubstituted placeholder means the pattern has no such group,
-		// which counts as a non-participating (empty) group.
-		groupValue := parts[0]
-		if len(groupValue) > 1 && groupValue[0] == '\\' {
-			if _, err := strconv.Atoi(groupValue[1:]); err == nil {
-				groupValue = ""
-			}
-		}
-		if groupValue != "" { // Simple existence check
-			return trueFalseParts[0], nil
-		}
-		return trueFalseParts[1], nil
+	if !strings.Contains(expression, "?") {
+		return expression, nil
+	}
+	parts := strings.SplitN(expression, "?", 2)
+	trueFalseParts := strings.SplitN(parts[1], ":", 2)
+	if len(trueFalseParts) != 2 {
+		return "", fmt.Errorf("invalid true/false parts in ternary expression: %s", expression)
 	}
 
-	return expression, nil
+	groupValue := strings.TrimSpace(parts[0])
+	if placeholder := versionPlaceholder.FindString(groupValue); placeholder != "" {
+		n, err := strconv.Atoi(placeholder[1:])
+		switch {
+		case err != nil, n < 1, n > len(submatches):
+			groupValue = ""
+		default:
+			groupValue = submatches[n-1]
+		}
+	}
+	if groupValue != "" {
+		return trueFalseParts[0], nil
+	}
+	return trueFalseParts[1], nil
 }
