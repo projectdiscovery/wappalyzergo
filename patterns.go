@@ -440,49 +440,68 @@ func (p *ParsedPattern) extractVersion(submatches []string) (string, error) {
 		return "", nil // No matches found
 	}
 
-	result := p.Version
-	for i, match := range submatches[1:] { // Start from 1 to skip the entire match
-		placeholder := fmt.Sprintf("\\%d", i+1)
-		result = strings.ReplaceAll(result, placeholder, match)
-	}
-
-	// Evaluate any ternary expressions in the result
-	result, err := evaluateVersionExpression(result, submatches[1:])
+	// Evaluate ternary syntax on the template before expanding backreferences so
+	// captured text containing '?', ':', or '\2' is never re-parsed as syntax.
+	result, err := evaluateVersionExpression(p.Version, submatches[1:])
 	if err != nil {
 		return "", err
 	}
 	return strings.TrimSpace(result), nil
 }
 
-// evaluateVersionExpression handles ternary expressions in version strings.
-// By the time it runs, capture-group placeholders have been substituted, so
-// the text before the "?" is the matched group value: an empty value means
-// the group did not participate and the else branch applies.
+// expandVersionBackrefs performs a single-pass expansion of \1, \2, ... \10
+// capture placeholders so multi-digit indices do not collide with \1 and
+// substituted capture text is never re-scanned. Missing groups expand to "".
+func expandVersionBackrefs(tmpl string, submatches []string) string {
+	if !strings.ContainsRune(tmpl, '\\') {
+		return tmpl
+	}
+	var sb strings.Builder
+	sb.Grow(len(tmpl))
+	for i := 0; i < len(tmpl); i++ {
+		if tmpl[i] != '\\' || i+1 >= len(tmpl) {
+			sb.WriteByte(tmpl[i])
+			continue
+		}
+		j := i + 1
+		if tmpl[j] < '1' || tmpl[j] > '9' {
+			sb.WriteByte(tmpl[i])
+			continue
+		}
+		for j < len(tmpl) && tmpl[j] >= '0' && tmpl[j] <= '9' {
+			j++
+		}
+		idx, err := strconv.Atoi(tmpl[i+1 : j])
+		if err != nil {
+			sb.WriteString(tmpl[i:j])
+			i = j - 1
+			continue
+		}
+		if idx >= 1 && idx <= len(submatches) {
+			sb.WriteString(submatches[idx-1])
+		}
+		i = j - 1
+	}
+	return sb.String()
+}
+
+// evaluateVersionExpression handles ternary expressions in version templates.
+// The condition before "?" is expanded first: a non-empty value selects the
+// true branch; an empty or missing group selects the false branch.
 func evaluateVersionExpression(expression string, submatches []string) (string, error) {
-	if strings.Contains(expression, "?") {
-		parts := strings.Split(expression, "?")
-		if len(parts) != 2 {
+	if cond, rest, hasTernary := strings.Cut(expression, "?"); hasTernary {
+		if strings.ContainsRune(rest, '?') {
 			return "", fmt.Errorf("invalid ternary expression: %s", expression)
 		}
-
-		trueFalseParts := strings.Split(parts[1], ":")
-		if len(trueFalseParts) != 2 {
+		trueExpr, falseExpr, hasColon := strings.Cut(rest, ":")
+		if !hasColon || strings.ContainsRune(falseExpr, ':') {
 			return "", fmt.Errorf("invalid true/false parts in ternary expression: %s", expression)
 		}
-
-		// An unsubstituted placeholder means the pattern has no such group,
-		// which counts as a non-participating (empty) group.
-		groupValue := parts[0]
-		if len(groupValue) > 1 && groupValue[0] == '\\' {
-			if _, err := strconv.Atoi(groupValue[1:]); err == nil {
-				groupValue = ""
-			}
+		if expandVersionBackrefs(cond, submatches) != "" {
+			return expandVersionBackrefs(trueExpr, submatches), nil
 		}
-		if groupValue != "" { // Simple existence check
-			return trueFalseParts[0], nil
-		}
-		return trueFalseParts[1], nil
+		return expandVersionBackrefs(falseExpr, submatches), nil
 	}
 
-	return expression, nil
+	return expandVersionBackrefs(expression, submatches), nil
 }
