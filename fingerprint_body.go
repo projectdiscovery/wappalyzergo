@@ -129,6 +129,7 @@ func getMetaNameAndContent(token html.Token) (string, string, bool) {
 	}
 
 	var name, property, content string
+	var hasContent bool
 	for _, attr := range token.Attr {
 		switch attr.Key {
 		case "name":
@@ -137,28 +138,26 @@ func getMetaNameAndContent(token html.Token) (string, string, bool) {
 			property = attr.Val
 		case "content":
 			content = attr.Val
+			hasContent = true
 		}
 	}
 	if name == "" {
 		name = property
+	}
+	if name == "" || !hasContent {
+		return "", "", false
 	}
 	return name, content, true
 }
 
 // getScriptSource gets src tag from a script tag
 func getScriptSource(token html.Token) (string, bool) {
-	if len(token.Attr) < 1 {
-		return "", false
-	}
-
-	var source string
 	for _, attr := range token.Attr {
-		switch attr.Key {
-		case "src":
-			source = attr.Val
+		if attr.Key == "src" {
+			return attr.Val, attr.Val != ""
 		}
 	}
-	return source, true
+	return "", false
 }
 
 // unsafeToString converts a byte slice to string and does it with
